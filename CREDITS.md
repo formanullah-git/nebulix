@@ -1,6 +1,6 @@
 # Credits
 
-Nebulix's own code and design are © 2026 [YOUR NAME], all rights reserved (see LICENSE).
+Nebulix's own code and design are © 2026 Forman Ullah, released under the MIT License (see LICENSE).
 It is built on open-source software and published scientific data, listed below with their
 own licenses, which continue to apply to those parts.
 

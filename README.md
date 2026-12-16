@@ -1,123 +1,195 @@
-# Nebulix: Cosmos 3D Explorer
+<div align="center">
 
-A real-time 3D journey from your own night sky to the edge of the observable universe,
-built with React Three Fiber. Seven layers span about twenty orders of magnitude.
+# Nebulix
 
-## Scales
+### Cosmos 3D Explorer
+
+**A real-time 3D journey from your own night sky to the edge of the observable universe.**
+Seven layers, about twenty orders of magnitude, running in your browser.
+
+[**Launch the live demo**](https://formanullah-git.github.io/nebulix/) · [Report a bug](../../issues/new/choose) · [Request a feature](../../issues/new/choose) · [Discussions](../../discussions)
+
+[![Live demo](https://img.shields.io/badge/demo-live-2b3038?style=flat-square&logo=googlechrome&logoColor=white)](https://formanullah-git.github.io/nebulix/)
+[![CI](https://img.shields.io/github/actions/workflow/status/formanullah-git/nebulix/ci.yml?branch=main&style=flat-square&label=build)](../../actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/github/license/formanullah-git/nebulix?style=flat-square&color=2b3038)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/formanullah-git/nebulix?style=flat-square&color=2b3038)](../../stargazers)
+[![Forks](https://img.shields.io/github/forks/formanullah-git/nebulix?style=flat-square&color=2b3038)](../../network/members)
+[![Issues](https://img.shields.io/github/issues/formanullah-git/nebulix?style=flat-square&color=2b3038)](../../issues)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-2b3038?style=flat-square)](CONTRIBUTING.md)
+
+![Nebulix solar system view](docs/images/solar-system.jpg)
+
+</div>
+
+## Why Nebulix
+
+Most space visualisers show one thing: a planetarium, or a solar system, or a galaxy. Nebulix connects them.
+Start with the real sky above your city, then keep zooming out through the Solar System, nearby stars, the
+Milky Way and the Local Group, all the way to the cosmic web, in one continuous, scientifically grounded
+experience that works on desktop and phone with nothing to install.
+
+- **Real data**: 41,411 Hipparcos stars, JPL orbital elements, NASA imagery, an ephemeris-checked Moon and planets.
+- **Real time**: positions follow the clock. Travel through time from 1800 to 2050.
+- **Fast and private**: runs entirely in your browser, no account, installable offline PWA.
+- **Open source**: MIT licensed. Fork it, learn from it, build on it.
+
+## Screenshots
+
+| Entrance | Milky Way |
+|---|---|
+| ![Entrance screen](docs/images/landing.jpg) | ![Milky Way scale](docs/images/milky-way.jpg) |
+
+## The seven scales
 
 | # | Scale | What you see |
 |---|-------|--------------|
-| 1 | **My Sky** | The real sky above a chosen city (or your location): 41,000 Hipparcos stars, constellation lines, the Milky Way, and the Sun, Moon (with its phase) and planets at their computed positions. Day and night sky, twilight, live altitude/direction and rise/set times. |
-| 2 | **Solar System** | Sun, 8 planets + Pluto and 6 major moons from JPL orbital elements; real global maps of Mercury, Venus (cloud tops), Mars, Jupiter, Saturn (and its ring structure), Uranus, Neptune and the Moon (NASA LRO); NASA Earth imagery with real rotation, cloud layer and city lights; real Moon position; solar and lunar eclipses with their true shadows; Halley and Encke with ion and dust tails; Voyager 1 & 2 along their real flyby paths; JWST at L2; the ISS. A **True scale** toggle shows real distances and sizes. |
-| 3 | **Solar System in Motion** | The whole Solar System travelling around the Milky Way while every planet keeps orbiting the Sun, so each one traces a spiral (helix) through the galaxy. The existing Solar System is reused unchanged inside one parent group that follows the Sun's galactic orbit (26,000 ly, 230 km/s, bobbing through the disk), tilted ~60° to the galactic plane as in reality. Sgr A* marked at the centre (label only: it is far too small to see at this scale), a narrated 6-step story, and a panel with two clearly labelled clocks (planet clock and a faster galactic clock). |
-| 4 | **Stellar Neighbourhood** | 23 nearby stars from catalogue RA/Dec/distance, with known exoplanet systems (Proxima, Barnard's Star, TRAPPIST-1 and more). |
-| 5 | **Milky Way** | A ~150k-particle barred spiral with dust lanes and star-forming regions, landmarks at their real galactic positions, and a ray-traced black hole at Sagittarius A* (gravitational lensing, Doppler-beamed accretion disk). |
-| 6 | **Local Group** | Milky Way, Andromeda, Triangulum, the Magellanic Clouds and dwarf galaxies at real galactic coordinates. |
+| 1 | **My Sky** | The real sky above a chosen city (or your location): 41,000 Hipparcos stars, constellation lines, the Milky Way, and the Sun, Moon (with its phase) and planets at computed positions. Day and night sky, twilight, live altitude and direction, rise and set times. |
+| 2 | **Solar System** | Sun, 8 planets plus Pluto and 6 major moons from JPL orbital elements; real global maps of the planets and the Moon (NASA); Earth with real rotation, clouds and city lights; solar and lunar eclipses with true shadows; Halley and Encke with ion and dust tails; Voyager 1 and 2 along their real flyby paths; JWST at L2; the ISS. A **True scale** toggle shows real distances and sizes. |
+| 3 | **Solar System in Motion** | The whole Solar System travelling around the Milky Way while every planet keeps orbiting the Sun, tracing a helix through the galaxy (26,000 ly, 230 km/s). A narrated 6-step story and two clearly labelled clocks. |
+| 4 | **Stellar Neighbourhood** | 23 nearby stars from catalogue RA, Dec and distance, with known exoplanet systems (Proxima, Barnard's Star, TRAPPIST-1 and more). |
+| 5 | **Milky Way** | A ~150k-particle barred spiral with dust lanes, landmarks at real galactic positions, and a ray-traced black hole at Sagittarius A* (gravitational lensing, Doppler-beamed accretion disk). |
+| 6 | **Local Group** | The Milky Way, Andromeda, Triangulum, the Magellanic Clouds and dwarf galaxies at real galactic coordinates. |
 | 7 | **Observable Universe** | A generated cosmic web with redshift colouring, nearby superclusters, the Boötes Void, JADES-GS-z14-0 and the cosmic microwave background. |
 
 ## Features
 
-- **Entrance: your cosmic address**: your city (from the device time zone, no permission asked), Earth, Solar System, Orion Arm, Milky Way, Local Group, Laniakea and the observable universe, each with its real size. Tap a line to start in that layer. A live counter shows how far the Sun has carried you around the galaxy since the page opened (230 km/s). Press and hold to launch: the view spins up while you hold, then flies in.
-- **NEBULIX 2.0 interface**: a floating Liquid Glass command bar (Explore, Navigate, View, Language, Settings, Controls) with accessible dropdowns (arrow keys, Escape, outside click, focus return); on phones it collapses to Search, Controls and one Menu.
-- **Control Center** (Controls button): every control drives the real renderer or simulation.
-  - Camera: zoom, rotate, reset, focus selected, auto-rotate, camera speed, follow selected object.
-  - Visual: star density (keeps the brightest stars), nebula visibility, background brightness, bloom, labels, orbits, constellation lines, planet atmosphere, true scale.
-  - Simulation: play/pause, speed, reverse, jump to now, time travel by date (1800 to 2050, the range of the orbital elements).
-  - Graphics: quality (pixel-ratio cap), rendering mode, effects level, anti-aliasing, frame-rate cap (30 fps limiter).
-  - Preferences: language, opening animation (full, short, off), motion (system, reduced, full), high contrast, reset. Everything is saved on the device.
-  - Not offered because the renderer has no such feature: shadows, ambient-light level.
-- **Cinematic entrance**: darkness and stars, an orbital ring and wordmark, a light sweep, then the universe; the address, tonight's sky and the live counter are one tap away. Full on a first visit, short on return, skippable, off in settings, and absent with reduced motion.
-- **Info cards**: Compact (two key figures), Details, and Explorer (related objects); draggable on larger screens.
-- **Favourites and recently viewed**: star any object; both lists appear under Navigate and in search.
-- **Compare and measure**: object sizes drawn to scale (NASA mean radii), and real distances between Solar System bodies on the current date (astronomy-engine, VSOP87), with light travel time.
-- **Planet explorer**: Explorer mode on a planet card adds camera moves, its moons and the comparison tools; the Sgr A* card adds an (illustrative) black hole explorer.
-- **Screenshot**: save the 3D view as a PNG (More menu or photo mode).
-- **Launch audit**: see LAUNCH_AUDIT.md; `node scripts/verify-data.cjs` checks the astronomical data against NASA values and an ephemeris.
-- **Guided tour** (T): 13 narrated stops from your city to the CMB.
-- **Tonight in your sky** (entrance): Moon phase, which bright planets are up, Venus as morning star or evening star, and sunset, for the city of your time zone. Computed on the device with astronomy-engine.
-- **Share your cosmic address**: a 1080×1350 image with your address and the live kilometre count, through the phone's share sheet (or downloaded).
-- **Continue where you left off**: returning visitors get a quicker entrance and a link back to the last layer.
-- **Point at the sky (AR)** in My Sky on phones: the view follows the phone's motion sensors.
-- **Light time machine**: nearby stars show the year their light set off, with an event from that year.
-- **If the Sun were a football**: a scale model on the Sun's card (Earth a 2 mm peppercorn 24 m away; the nearest star ~6,350 km away).
-- **Live ISS**: position, height and speed on Earth's card and a marker in My Sky when it is above your horizon (from wheretheiss.at; hidden when the feed can't be reached).
-- **Read-aloud tour**: the guided tour can be read aloud with the device's own English voice, where one is installed.
-- **Search** (/ or Ctrl K): find any object in any scale.
-- **Share links**: "Copy link" opens the app at the same object and time (`?focus=saturn&t=2027-03-01T12:00Z`).
+- **Cosmic address entrance**: your city, Earth, Solar System, Orion Arm, Milky Way, Local Group, Laniakea and
+  the observable universe, each with its real size, plus a live counter of how far the Sun has carried you.
+- **Guided tour** (`T`): 13 narrated stops from your city to the cosmic microwave background, optionally read aloud.
+- **Tonight in your sky**: Moon phase, which bright planets are up, and sunset for your time zone, computed on-device.
+- **Time travel**: pause, reverse, change speed, or jump to any date between 1800 and 2050.
 - **Eclipse finder**: jump to the next solar or lunar eclipse and watch the shadow move.
-- **Photo mode** (P), **ambient generative soundtrack** (M), **adaptive quality**, **installable PWA** with offline support.
-- **Labels: all / main / off** (L or the tag button). Overlapping names give way to the more important one (Sun, then planets, then other objects, moons and minor bodies), so the view never piles up.
-- **Phone layout**: compact top bar with a menu, a single layer switcher, info cards that start small and expand with a tap or swipe, and the camera keeps the focused object centred in the space the panels leave free. Landscape phones use the same layout.
-- **No strobing at high speed**: moons that would jump a large part of their orbit each frame fade out smoothly instead of flashing, and the camera tracks their planet.
+- **Compare and measure**: object sizes to scale and real distances with light travel time.
+- **Search** (`/` or `Ctrl K`) across every scale, **favourites** and **recently viewed**.
+- **Share links**: "Copy link" reopens the same object and time (`?focus=saturn&t=2027-03-01T12:00Z`).
+- **Photo mode** (`P`), screenshot to PNG, shareable cosmic-address card.
+- **Point at the sky (AR)** in My Sky on phones, using the device's motion sensors.
+- **Control Center**: camera, star density, bloom, labels, orbits, quality, frame-rate cap, language, motion and
+  high-contrast settings, all saved on the device.
+- **Accessible and adaptive**: keyboard navigation, reduced-motion support, adaptive quality, phone layout.
+- **Installable PWA** with offline support and an ambient generative soundtrack (`M`).
 
 ## Controls
 
-- **Drag** to orbit (in My Sky: look around), **right-drag** to pan, **scroll** to zoom
-- Touch: **one finger** to turn, **pinch** to zoom, **two fingers** to move
-- **Scroll past the edge** of a scale to travel to the next one
-- **Click** any object or label to fly to it; the camera follows it
-- Keyboard: `1–7` scales, `−`/`=` step scale, `[`/`]` cycle objects, `/` search, `T` tour, `Esc` back,
-  `H` home, `Space` pause, `←`/`→` speed, `R` reverse, `N` now, `L`/`O`/`C` labels/orbits/cinematic,
-  `S` true scale, `P` photo mode, `M` sound, `F` full screen, `?` help
+| Input | Action |
+|---|---|
+| Drag / right-drag / scroll | Orbit (look around in My Sky) / pan / zoom |
+| One finger / pinch / two fingers | Turn / zoom / move (touch) |
+| Scroll past the edge of a scale | Travel to the next scale |
+| Click an object or label | Fly to it; the camera follows |
+| `1`–`7`, `-` / `=` | Jump to a scale, step scale |
+| `[` / `]` | Cycle objects |
+| `/` or `Ctrl K` | Search |
+| `T` | Guided tour |
+| `Space`, `←` / `→`, `R`, `N` | Pause, speed, reverse, jump to now |
+| `L` / `O` / `C` | Labels, orbits, cinematic mode |
+| `S`, `P`, `M`, `F`, `H`, `Esc`, `?` | True scale, photo mode, sound, full screen, home, back, help |
 
-## Develop
+## Quick start
+
+Requirements: [Node.js](https://nodejs.org) 22 or newer.
 
 ```bash
-npm install
-npm run dev          # http://localhost:5173
-npm run build        # type-check + production build to dist/
-npm run preview
-npm run build:sky    # regenerate star/constellation data from d3-celestial (already committed)
+git clone https://github.com/formanullah-git/nebulix.git
+cd nebulix
+npm ci
+npm run dev        # http://localhost:5173
 ```
 
-The router uses hash history so the static build works on any host or sub-path. Set
-`VITE_HISTORY=browser` for clean URLs on a host with SPA fallback, or `VITE_HISTORY=memory` for sandboxed embeds.
+```bash
+npm run build      # type-check + production build to dist/
+npm run preview    # serve the production build
+npm run typecheck  # TypeScript only
+npm run build:sky  # regenerate star and constellation data
+node scripts/verify-data.cjs   # check astronomical data against NASA values
+```
 
-### Deploy to GitHub Pages
+The router uses hash history, so the static build works on any host or sub-path. Set `VITE_HISTORY=browser`
+for clean URLs on a host with SPA fallback, or `VITE_HISTORY=memory` for sandboxed embeds.
 
-`.github/workflows/deploy.yml` builds and publishes `dist/` on every push to `main`. In the repository's
-**Settings → Pages**, set **Source** to **GitHub Actions**.
+### Deploy your own copy
 
-## Structure
+Fork the repository, then in **Settings → Pages** set **Source** to **GitHub Actions**.
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) builds and publishes the site on every push to `main`.
+
+## Tech stack
+
+[React 19](https://react.dev) · [TypeScript](https://www.typescriptlang.org) · [Three.js](https://threejs.org) via
+[React Three Fiber](https://r3f.docs.pmnd.rs) and [drei](https://github.com/pmndrs/drei) ·
+[postprocessing](https://github.com/pmndrs/postprocessing) · custom GLSL shaders ·
+[astronomy-engine](https://github.com/cosinekitty/astronomy) · [TanStack Router](https://tanstack.com/router) ·
+[Zustand](https://github.com/pmndrs/zustand) · [Tailwind CSS](https://tailwindcss.com) · [Vite](https://vitejs.dev)
+
+## Project structure
 
 ```
 src/
-  routes/index.tsx              → renders <CosmosShell/>
-  components/layout/            → UI: top bar, scale ladder, side panel, time controls, tour, search, overlays, labels
-  components/cosmos/            → R3F: canvas, camera rig, sky, real stars, galaxy, black hole, point clouds
-    solar/                      → Sun, planets, Earth, moons, rings, comets, spacecraft, orbits, belts
-    scenes/                     → My Sky, Neighbourhood, Milky Way, Local Group, Universe
-    shaders/                    → GLSL (noise, planet surfaces, Earth, effects)
-  data/                         → scales, planets, comets, spacecraft, stars, deep-sky objects, tour, catalogue
-  data/generated/               → constellation and bright-star data (from scripts/build-sky-data.mjs)
-  i18n/                         → English UI strings
-  lib/                          → orbital mechanics, sky & eclipse astronomy, coordinates, generators, audio, deep links
-  store/cosmos.ts               → zustand app state
+  routes/                 route entry
+  components/layout/      UI: top bar, scale ladder, panels, time controls, tour, search
+  components/cosmos/      R3F: canvas, camera rig, sky, stars, galaxy, black hole
+    solar/                Sun, planets, Earth, moons, rings, comets, spacecraft, orbits
+    scenes/               My Sky, Neighbourhood, Milky Way, Local Group, Universe
+    shaders/              GLSL (noise, planet surfaces, Earth, effects)
+  data/                   scales, planets, comets, spacecraft, stars, deep-sky objects, tour
+  i18n/                   UI strings
+  lib/                    orbital mechanics, sky and eclipse astronomy, coordinates, audio, deep links
+  store/                  Zustand app state
 public/
-  data/stars.json               → 41,411 stars (flat array: RA, Dec, magnitude, B−V)
-  textures/                     → NASA Earth day/night images; planets/ → planet and Moon maps (2k desktop, 1k phones)
-  sw.js, manifest.webmanifest   → offline support / install
+  data/stars.json         41,411 stars
+  textures/               NASA Earth and planet maps (2k desktop, 1k phones)
+scripts/                  data generation and verification
+docs/images/              README screenshots
 ```
 
 ## Accuracy notes
 
-- Solar System sizes and distances are compressed by default (distance ∝ a^0.6, radius ∝ √r); positions and orbits are real. Use **True scale** to see the real proportions.
-- Earth's rotation follows sidereal time and the Moon uses its real geocentric position, so eclipses happen on their real dates. The Moon's distance is compressed for display, but eclipse shadows are computed at true scale.
-- In My Sky the Moon is drawn about three times larger than it appears.
-- Milky Way arm geometry is an artistic model; landmark positions are real.
-- Observable-universe distances are square-root compressed; filaments are generated, not mapped.
-- Voyager paths are drawn through their real flyby positions and dates (straight between encounters).
-- Solar System in Motion: the Solar System is drawn ~160,000× larger than true scale relative to the galaxy, and
-  the galactic clock is sped up (more so as you zoom out). Both clocks and the real speed are shown on screen.
-  The Sun's orbit is centred on the galaxy's centre of mass. Fermi bubbles and Sgr A* are not drawn there
-  (invisible to the eye / far too small at galaxy scale); they are described in the info panel.
+- Solar System sizes and distances are compressed by default; positions and orbits are real. Use **True scale**
+  for real proportions.
+- Earth's rotation follows sidereal time and the Moon uses its real geocentric position, so eclipses fall on their
+  real dates.
+- Milky Way arm geometry is an artistic model; landmark positions are real. Observable-universe filaments are
+  generated, not mapped.
+- See [LAUNCH_AUDIT.md](LAUNCH_AUDIT.md) for the full verification notes and known limits.
+
+## Roadmap
+
+Ideas open for contribution (see [issues](../../issues) and [Discussions](../../discussions)):
+
+- [ ] More languages (UI strings live in `src/i18n/`)
+- [ ] Per-object 3D explorer view
+- [ ] More exoplanet systems and deep-sky objects
+- [ ] Testing on more devices and browsers (Safari, Firefox, older Android)
+- [ ] Automated tests for the astronomy library
+
+## Contributing
+
+Contributions of every size are welcome: bug reports, accuracy fixes, translations, documentation and code.
+Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md), then pick an issue or open a
+discussion. Questions? Ask in [Discussions](../../discussions).
+
+## Support the project
+
+If Nebulix is useful or inspiring to you:
+
+- ⭐ **Star the repository** so others can find it
+- 🍴 **Fork it** and build something of your own
+- 📣 **Share** the [live demo](https://formanullah-git.github.io/nebulix/) with friends, teachers and students
+- 🐛 **Report bugs** and suggest ideas
+- 🤝 **Contribute** code, data or translations
+
+## Credits
+
+Built on open-source software and published scientific data (NASA, JPL, ESA/Hipparcos, d3-celestial and more).
+Every source and its license is listed in [CREDITS.md](CREDITS.md), and shown in the app under
+"Credits & data sources".
 
 ## License
 
-Copyright © 2026 [YOUR NAME]. All rights reserved.
+Nebulix is released under the [MIT License](LICENSE) © 2026 Forman Ullah.
+Third-party libraries, fonts, images and data keep their own licenses; see [CREDITS.md](CREDITS.md).
 
-The source is published for viewing only. Copying, modifying, redistributing or using this
-project (or any part of it) requires written permission. See [LICENSE](LICENSE).
+## Author
 
-Third-party libraries, fonts, images, code and data keep their own licenses. See [CREDITS.md](CREDITS.md)
-(also shown in the app under "Credits & data sources").
+**Forman Ullah** · [Portfolio](https://formanullah-git.github.io/) ·
+[LinkedIn](https://www.linkedin.com/in/forman-ullah-5a1733378/) · [X](https://x.com/formansamin) ·
+[YouTube](https://youtube.com/@saminlab)

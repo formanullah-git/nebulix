@@ -36,6 +36,11 @@
     "typescript": "^5.9.3",
     "vite": "^8.3.8"
   },
-  "license": "UNLICENSED",
-  "author": "[YOUR NAME]"
+  "license": "MIT",
+  "author": "Forman Ullah",
+  "description": "Nebulix: a real-time 3D cosmos explorer, from your night sky to the observable universe, built with React Three Fiber.",
+  "homepage": "https://formanullah-git.github.io/nebulix/",
+  "repository": { "type": "git", "url": "git+https://github.com/formanullah-git/nebulix.git" },
+  "bugs": { "url": "https://github.com/formanullah-git/nebulix/issues" },
+  "keywords": ["3d","webgl","threejs","react-three-fiber","astronomy","space","solar-system","galaxy","universe","visualization"]
 }

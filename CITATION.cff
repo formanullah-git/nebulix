@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use Nebulix in your work, please cite it as below."
+title: "Nebulix: Cosmos 3D Explorer"
+type: software
+authors:
+  - family-names: "Ullah"
+    given-names: "Forman"
+repository-code: "https://github.com/formanullah-git/nebulix"
+url: "https://formanullah-git.github.io/nebulix/"
+license: MIT
+version: 1.0.0
+date-released: 2026-12-16
+keywords:
+  - astronomy
+  - 3d
+  - webgl
+  - react-three-fiber
+  - visualization

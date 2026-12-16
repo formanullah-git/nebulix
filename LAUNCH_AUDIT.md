@@ -59,4 +59,4 @@ Test scripts are kept with the session notes; `scripts/verify-data.cjs` is in th
 4. Not built, because the renderer has no such feature: shadows, ambient-light level.
 5. A full per-object 3D "explorer" view does not exist; Explorer mode gives camera actions, moons and related objects.
 6. Live ISS data and sensors (location, motion) need the site to be opened directly, not inside the Claude preview.
-7. Fill in the `[YOUR NAME]` placeholders in LICENSE, README, CREDITS and package.json.
+7. ~~Fill in the `[YOUR NAME]` placeholders~~ Done: the project is MIT licensed, © Forman Ullah.

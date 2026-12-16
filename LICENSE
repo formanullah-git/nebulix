@@ -1,33 +1,29 @@
-Nebulix: Cosmos 3D Explorer
-Copyright (c) 2026 [YOUR NAME]. All rights reserved.
+MIT License
 
-This software and its source code, design, visual style, shaders, text and
-other content (the "Work") are the property of the copyright holder named
-above.
+Copyright (c) 2026 Forman Ullah
 
-You MAY:
-  - view the source code and run the Work for personal, non-commercial
-    evaluation.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-You MAY NOT, without prior written permission from the copyright holder:
-  - copy, modify, merge, or create derivative works from the Work, in whole
-    or in part;
-  - publish, distribute, sublicense, host, or deploy the Work or any
-    derivative of it;
-  - use the Work, or any part of it, for any commercial purpose;
-  - remove or alter this notice or any copyright notice in the Work.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-To request permission, contact the copyright holder.
-
-THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING
-FROM, OUT OF OR IN CONNECTION WITH THE WORK OR ITS USE.
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
 
 -------------------------------------------------------------------------------
 Third-party components
 -------------------------------------------------------------------------------
-This notice does not apply to third-party code included in or used by the
-Work. That code remains under its own license (MIT, Zlib, ISC, Apache-2.0,
-SIL OFL). See CREDITS.md for the full list.
+This license covers Nebulix's own source code. Third-party code, fonts, images
+and data included in or used by the project keep their own licenses (MIT, Zlib,
+ISC, Apache-2.0, BSD-3-Clause, SIL OFL, public-domain NASA imagery and others).
+See CREDITS.md for the full list.
