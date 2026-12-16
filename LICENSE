@@ -1,0 +1,33 @@
+Nebulix: Cosmos 3D Explorer
+Copyright (c) 2026 [YOUR NAME]. All rights reserved.
+
+This software and its source code, design, visual style, shaders, text and
+other content (the "Work") are the property of the copyright holder named
+above.
+
+You MAY:
+  - view the source code and run the Work for personal, non-commercial
+    evaluation.
+
+You MAY NOT, without prior written permission from the copyright holder:
+  - copy, modify, merge, or create derivative works from the Work, in whole
+    or in part;
+  - publish, distribute, sublicense, host, or deploy the Work or any
+    derivative of it;
+  - use the Work, or any part of it, for any commercial purpose;
+  - remove or alter this notice or any copyright notice in the Work.
+
+To request permission, contact the copyright holder.
+
+THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING
+FROM, OUT OF OR IN CONNECTION WITH THE WORK OR ITS USE.
+
+-------------------------------------------------------------------------------
+Third-party components
+-------------------------------------------------------------------------------
+This notice does not apply to third-party code included in or used by the
+Work. That code remains under its own license (MIT, Zlib, ISC, Apache-2.0,
+SIL OFL). See CREDITS.md for the full list.

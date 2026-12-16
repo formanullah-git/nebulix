@@ -1,0 +1,805 @@
+@import "tailwindcss";
+
+/* "md" (tablet/desktop layout) also needs some height: a phone held sideways
+   (≤ 500px tall) keeps the compact phone layout. */
+@custom-variant md (@media (min-width: 48rem) and (min-height: 501px));
+
+@theme {
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* NEBULIX 2.0 tokens. Contrast figures are against --color-void (#05060A). */
+  --color-void: #05060a; /* background */
+  --color-deep: #0a0d1a;
+  --color-star: #f5f5f7; /* primary text, 18.6:1 */
+  --color-soft: #c9cbd6; /* body text, 12.5:1 */
+  --color-dim: #a1a1aa; /* secondary text, 7.9:1 */
+  --color-faint: #82848f; /* tertiary / hints, 5.4:1 (4.6:1 on glass) */
+  --color-accent: #8fb8ff; /* informational blue */
+  --color-accent-strong: #b9d1ff;
+  --color-flare: #d6b46a; /* Cosmic Gold: primary action, active state, status */
+  --color-line: rgb(255 255 255 / 0.12);
+  --color-glass: rgb(10 14 32 / 0.55);
+}
+
+html {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: var(--color-void);
+  color: var(--color-star);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+body {
+  overflow: hidden;
+}
+
+::selection {
+  background: rgb(143 184 255 / 0.35);
+}
+
+/* Liquid Glass: floating controls and panels. Opaque enough that the scene (and its
+   labels) never competes with the text on top; the blur keeps the 3D view legible behind. */
+.glass {
+  background: linear-gradient(180deg, rgb(22 27 50 / 0.8), rgb(10 13 28 / 0.84));
+  border: 1px solid rgb(255 255 255 / 0.1);
+  backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  box-shadow:
+    0 1px 0 0 rgb(255 255 255 / 0.1) inset,
+    0 0 0 0.5px rgb(255 255 255 / 0.04) inset,
+    0 24px 64px -24px rgb(0 0 0 / 0.8),
+    0 2px 8px -2px rgb(0 0 0 / 0.45);
+}
+/* Where backdrop blur is unavailable, go nearly solid instead of see-through. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: rgb(12 16 34 / 0.95);
+  }
+}
+.glass-active {
+  border-color: rgb(214 180 106 / 0.45);
+  box-shadow:
+    0 1px 0 0 rgb(255 255 255 / 0.12) inset,
+    0 0 24px -6px rgb(214 180 106 / 0.35),
+    0 24px 64px -24px rgb(0 0 0 / 0.75);
+}
+/* Reduce Transparency / High Contrast: solid surfaces, stronger borders. */
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background: #0c1022;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+@media (prefers-contrast: more) {
+  .glass {
+    background: #0c1022;
+    border-color: rgb(255 255 255 / 0.5);
+  }
+}
+html[data-contrast="high"] .glass {
+  background: #0c1022;
+  backdrop-filter: none;
+  border-color: rgb(255 255 255 / 0.5);
+}
+html[data-contrast="high"] {
+  --color-dim: #c9cbd6;
+  --color-faint: #a1a1aa;
+}
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+:focus-visible {
+  outline: 2px solid var(--color-flare);
+  outline-offset: 2px;
+}
+
+.hairline {
+  background: linear-gradient(90deg, transparent, rgb(160 180 255 / 0.25), transparent);
+  height: 1px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+/* Labels rendered inside the 3D scene */
+.label-anchor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform, opacity;
+  /* Fade out, then hide; fade in immediately (no popping when labels give way). */
+  transition:
+    opacity 0.28s ease,
+    visibility 0s linear 0.28s;
+}
+.label-anchor[data-shown="true"] {
+  transition:
+    opacity 0.28s ease,
+    visibility 0s;
+}
+[data-label-mode="main"] .space-label small {
+  display: none;
+}
+.label-anchor[data-active="true"] {
+  z-index: 2;
+}
+.grid-label {
+  display: block;
+  transform: translate3d(6px, -50%, 0);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: rgb(143 166 255 / 0.8);
+  text-shadow:
+    1px 0 1px rgb(2 3 10 / 0.9),
+    -1px 0 1px rgb(2 3 10 / 0.9),
+    0 1px 1px rgb(2 3 10 / 0.9),
+    0 -1px 1px rgb(2 3 10 / 0.9),
+    0 0 6px rgb(2 3 10 / 0.85);
+  white-space: nowrap;
+}
+.space-label {
+  pointer-events: auto;
+  user-select: none;
+  white-space: nowrap;
+  transform: translate3d(14px, -50%, 0);
+  font-family: var(--font-display);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(226 232 255 / 0.88);
+  /* A tight dark halo keeps names legible over bright regions (the galactic core, the Sun). */
+  text-shadow:
+    1px 0 1px rgb(2 3 10 / 0.9),
+    -1px 0 1px rgb(2 3 10 / 0.9),
+    0 1px 1px rgb(2 3 10 / 0.9),
+    0 -1px 1px rgb(2 3 10 / 0.9),
+    0 0 6px rgb(2 3 10 / 0.9),
+    0 0 14px rgb(2 3 10 / 0.7);
+  cursor: pointer;
+  transition:
+    color 0.2s,
+    opacity 0.3s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.space-label::before {
+  content: "";
+  width: 10px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.6;
+}
+.space-label:hover,
+[data-active="true"] > .space-label {
+  color: #fff;
+}
+[data-active="true"] > .space-label::before {
+  background: var(--color-flare);
+  opacity: 1;
+}
+.space-label small {
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-size: 10px;
+  color: rgb(160 172 210 / 0.75);
+}
+@media (max-width: 767px), (max-height: 500px) {
+  .space-label {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    gap: 5px;
+    transform: translate3d(12px, -50%, 0);
+  }
+  .space-label::before {
+    width: 7px;
+  }
+  .space-label small {
+    font-size: 9px;
+  }
+}
+
+input[type="range"].nb-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  height: 20px;
+}
+input[type="range"].nb-range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: linear-gradient(90deg, var(--color-accent), rgb(160 180 255 / 0.18));
+  border-radius: 2px;
+}
+input[type="range"].nb-range::-moz-range-track {
+  height: 2px;
+  background: rgb(160 180 255 / 0.18);
+}
+input[type="range"].nb-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -6px;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgb(143 184 255 / 0.25), 0 0 16px rgb(143 184 255 / 0.8);
+}
+input[type="range"].nb-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgb(143 184 255 / 0.25), 0 0 16px rgb(143 184 255 / 0.8);
+}
+
+@keyframes nb-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.animate-fade-up {
+  animation: nb-fade-up 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes nb-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.animate-fade-in {
+  animation: nb-fade-in 0.45s ease-out both;
+}
+
+@keyframes nb-pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade-in {
+    animation: none;
+  }
+}
+
+@keyframes nb-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* ── Entrance ─────────────────────────────────────────────────────────────── */
+.intro-scrim {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(90% 60% at 50% 42%, rgb(2 3 10 / 0.1), rgb(2 3 10 / 0.62) 72%, rgb(2 3 10 / 0.9)),
+    linear-gradient(180deg, rgb(2 3 10 / 0.7), rgb(2 3 10 / 0) 20%, rgb(2 3 10 / 0) 55%, rgb(2 3 10 / 0.88));
+}
+.intro-flash {
+  position: fixed;
+  inset: -25%;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 55%, rgb(255 246 228 / 0.95), rgb(214 180 106 / 0.38) 16%, rgb(2 3 10 / 0) 42%);
+}
+.intro-launching .intro-flash {
+  animation: nb-flash 0.95s ease-out forwards;
+}
+.intro-launching .intro-content {
+  pointer-events: none;
+  animation: nb-launch-out 0.5s cubic-bezier(0.55, 0, 0.75, 0) forwards;
+}
+@keyframes nb-flash {
+  0% {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  28% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+@keyframes nb-launch-out {
+  to {
+    opacity: 0;
+    transform: scale(1.07);
+    filter: blur(8px);
+  }
+}
+
+/* Phones: headline, address, then the launch button within thumb reach. */
+.intro-grid {
+  display: grid;
+  max-width: 30rem;
+  gap: 22px;
+  grid-template-areas: "head" "addr" "cta";
+}
+.intro-head {
+  grid-area: head;
+}
+.intro-addr {
+  grid-area: addr;
+}
+.intro-cta {
+  grid-area: cta;
+}
+/* Wide screens and landscape phones: text and launch on the left, address on the right. */
+@media (min-width: 48rem) and (min-height: 501px), (max-height: 500px) and (min-width: 600px) {
+  .intro-grid {
+    max-width: 70rem;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    grid-template-areas: "head addr" "cta addr";
+    column-gap: clamp(32px, 6vw, 88px);
+    row-gap: 28px;
+    align-items: center;
+  }
+  .intro-head {
+    align-self: end;
+  }
+  .intro-cta {
+    align-self: start;
+  }
+}
+@media (max-height: 500px) {
+  .intro-head h1 {
+    font-size: 28px;
+  }
+  .intro-grid {
+    row-gap: 14px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  .addr-list button {
+    padding-top: 3px;
+    padding-bottom: 3px;
+  }
+}
+@media (max-height: 760px) and (max-width: 767px) {
+  .intro-head h1 {
+    font-size: 28px;
+  }
+  .intro-grid {
+    gap: 14px;
+  }
+  .addr-list button {
+    padding-top: 3px;
+    padding-bottom: 3px;
+  }
+}
+
+/* The address timeline. */
+.addr-line {
+  position: absolute;
+  left: 10.5px;
+  top: 16px;
+  bottom: 16px;
+  width: 1px;
+  background: linear-gradient(180deg, var(--color-flare), rgb(255 255 255 / 0.16) 22%, rgb(255 255 255 / 0.06));
+  transform-origin: top;
+  animation: nb-line-grow 1.2s 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.addr-row {
+  animation: nb-addr-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(450ms + var(--i) * 90ms);
+}
+.addr-node {
+  position: relative;
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: rgb(185 193 224 / 0.55);
+  box-shadow: 0 0 0 3px rgb(2 3 10 / 0.92);
+  transition: transform 0.2s;
+}
+.addr-list button:hover .addr-node,
+.addr-list button:focus-visible .addr-node {
+  transform: scale(1.5);
+  background: var(--color-star);
+}
+.addr-node.here {
+  background: var(--color-flare);
+  box-shadow:
+    0 0 0 3px rgb(2 3 10 / 0.92),
+    0 0 12px 2px rgb(214 180 106 / 0.7);
+}
+.addr-node.here::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 999px;
+  border: 1px solid rgb(214 180 106 / 0.7);
+  animation: nb-here 2.4s ease-out infinite;
+}
+@keyframes nb-line-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes nb-addr-in {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+}
+@keyframes nb-here {
+  0% {
+    transform: scale(0.5);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+/* Launch button: the core breathes until you press it. */
+.launch-btn {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.launch-core {
+  box-shadow: 0 0 14px 4px rgb(214 180 106 / 0.75);
+  animation: nb-breathe 2.6s ease-in-out infinite;
+  transition: transform 0.08s linear;
+}
+@keyframes nb-breathe {
+  50% {
+    box-shadow: 0 0 22px 8px rgb(214 180 106 / 0.55);
+  }
+}
+.intro-keyhint {
+  display: none;
+}
+@media (pointer: fine) {
+  .intro-keyhint {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .addr-line,
+  .addr-row,
+  .addr-node.here::after,
+  .launch-core,
+  .intro-launching .intro-flash,
+  .intro-launching .intro-content {
+    animation: none;
+  }
+}
+
+/* The address sits on its own dark glass so the 3D view behind never fights the text. */
+.addr-panel {
+  border: 1px solid var(--color-line);
+  border-radius: 20px;
+  padding: 14px 12px 8px 12px;
+  background: rgb(4 6 16 / 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: nb-fade-in 0.8s 0.3s ease-out both;
+}
+@media (max-width: 767px) {
+  .intro-scrim {
+    background:
+      radial-gradient(110% 55% at 50% 50%, rgb(2 3 10 / 0.35), rgb(2 3 10 / 0.7) 72%, rgb(2 3 10 / 0.92)),
+      linear-gradient(180deg, rgb(2 3 10 / 0.7), rgb(2 3 10 / 0) 20%, rgb(2 3 10 / 0) 55%, rgb(2 3 10 / 0.88));
+  }
+}
+
+/* Returning visitors: the same entrance, just quicker. */
+.intro-quick .addr-row {
+  animation-delay: calc(120ms + var(--i) * 35ms);
+}
+.intro-quick .addr-line {
+  animation-delay: 0.1s;
+  animation-duration: 0.6s;
+}
+.intro-quick .animate-fade-up {
+  animation-delay: 0ms !important;
+}
+
+/* Controls (sliders) */
+.nb-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.nb-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--color-flare) var(--p), rgb(255 255 255 / 0.16) var(--p));
+}
+.nb-range::-moz-range-track {
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--color-flare) var(--p), rgb(255 255 255 / 0.16) var(--p));
+}
+.nb-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -9px;
+  border-radius: 50%;
+  background: #fff;
+  border: 0;
+  box-shadow: 0 1px 6px rgb(0 0 0 / 0.5);
+}
+.nb-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff;
+  border: 0;
+  box-shadow: 0 1px 6px rgb(0 0 0 / 0.5);
+}
+
+/* Menus: fade + subtle scale from the trigger */
+.menu-pop {
+  transform-origin: top center;
+  animation: nb-menu-in 0.2s cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+@keyframes nb-menu-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(-4px);
+  }
+}
+/* Bottom sheets (phones): slide up with a soft spring. */
+.sheet-pop {
+  animation: nb-sheet-in 0.32s cubic-bezier(0.2, 0.9, 0.25, 1.05) both;
+}
+@keyframes nb-sheet-in {
+  from {
+    opacity: 0.4;
+    transform: translateY(40px);
+  }
+}
+.sheet-backdrop {
+  background: rgb(2 3 10 / 0.45);
+  animation: nb-fade-in 0.2s ease both;
+}
+/* Docked panels: menu-style pop on larger screens, sheet on phones. */
+.dock-pop {
+  transform-origin: top right;
+  animation: nb-menu-in 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+}
+@media (max-width: 767px) {
+  .dock-pop {
+    animation: nb-sheet-in 0.32s cubic-bezier(0.2, 0.9, 0.25, 1.05) both;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu-pop,
+  .sheet-pop,
+  .dock-pop,
+  .sheet-backdrop {
+    animation: none;
+  }
+}
+/* Thin internal scrollbar for panels with long lists. */
+.nb-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 0.18) transparent;
+}
+.nb-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.nb-scroll::-webkit-scrollbar-thumb {
+  background: rgb(255 255 255 / 0.18);
+  border-radius: 3px;
+}
+.nb-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+/* Short screens: the layer rail drops its distance line so it fits beside the cards. */
+@media (max-height: 780px) {
+  .rail-sub {
+    display: none;
+  }
+}
+
+/* ── Cinematic first entry (NEBULIX 2.0) ──────────────────────────────────────
+   --tm scales the whole sequence: 1 = first visit, 0.3 = short, 0 = none.     */
+.intro-cine {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  pointer-events: none;
+  background: var(--color-void);
+  animation: nb-cine-out calc(0.9s * var(--tm)) calc(2.45s * var(--tm)) ease-in-out forwards;
+}
+.intro-stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 12% 22%, #fff 50%, transparent 52%),
+    radial-gradient(1px 1px at 78% 14%, #fff 50%, transparent 52%),
+    radial-gradient(1.4px 1.4px at 34% 68%, #fff 50%, transparent 52%),
+    radial-gradient(1px 1px at 88% 72%, #fff 50%, transparent 52%),
+    radial-gradient(1px 1px at 55% 40%, #cfe0ff 50%, transparent 52%),
+    radial-gradient(1.2px 1.2px at 22% 86%, #fff 50%, transparent 52%),
+    radial-gradient(1px 1px at 66% 90%, #ffe9c2 50%, transparent 52%),
+    radial-gradient(1px 1px at 8% 52%, #fff 50%, transparent 52%),
+    radial-gradient(1px 1px at 93% 38%, #fff 50%, transparent 52%),
+    radial-gradient(1.2px 1.2px at 46% 10%, #fff 50%, transparent 52%);
+  opacity: 0;
+  animation: nb-fade-in-keep calc(0.5s * var(--tm)) calc(0.05s * var(--tm)) ease-out forwards;
+}
+.intro-mark {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 190px;
+  height: 190px;
+  margin: -95px 0 0 -95px;
+  display: grid;
+  place-items: center;
+}
+.intro-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 10px rgb(214 180 106 / 0.55));
+}
+.intro-ring ellipse {
+  stroke-dasharray: 330;
+  stroke-dashoffset: 330;
+  animation: nb-ring-draw calc(1.1s * var(--tm)) calc(0.5s * var(--tm)) cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+.intro-orb {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff3d1, #d6b46a 55%, #6b4f1c);
+  box-shadow: 0 0 30px 6px rgb(214 180 106 / 0.55);
+  opacity: 0;
+  transform: scale(0.4);
+  animation: nb-orb-in calc(0.8s * var(--tm)) calc(0.7s * var(--tm)) cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+.intro-word {
+  position: absolute;
+  top: calc(100% + 14px);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.62em;
+  padding-left: 0.62em;
+  color: #f5f5f7;
+  white-space: nowrap;
+  opacity: 0;
+  animation: nb-word-in calc(0.9s * var(--tm)) calc(1.05s * var(--tm)) cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+.intro-sweep {
+  position: absolute;
+  inset: -20% -50%;
+  background: linear-gradient(100deg, transparent 38%, rgb(255 244 214 / 0.16) 47%, rgb(255 255 255 / 0.34) 50%, rgb(255 244 214 / 0.16) 53%, transparent 62%);
+  transform: translateX(-70%);
+  animation: nb-sweep calc(0.95s * var(--tm)) calc(1.55s * var(--tm)) cubic-bezier(0.5, 0, 0.3, 1) forwards;
+}
+/* Content below the cinematic layer rises in one piece at a time. */
+.intro-rise {
+  opacity: 0;
+  animation: nb-rise 0.7s calc((2.55s + var(--d) * 0.09s) * var(--tm)) cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+}
+@keyframes nb-cine-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes nb-fade-in-keep {
+  to {
+    opacity: 0.9;
+  }
+}
+@keyframes nb-ring-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes nb-orb-in {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes nb-word-in {
+  from {
+    opacity: 0;
+    letter-spacing: 0.3em;
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    letter-spacing: 0.62em;
+    filter: blur(0);
+  }
+}
+@keyframes nb-sweep {
+  to {
+    transform: translateX(70%);
+  }
+}
+@keyframes nb-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* With --tm: 0 (no animation, skipped, or reduced motion) everything is simply there. */
+.intro-skipped .intro-cine {
+  display: none;
+}
+.intro-skipped .intro-rise {
+  animation-duration: 0.01ms;
+  animation-delay: 0ms;
+}
+.intro-root[style*="--tm: 0"] .intro-cine {
+  display: none;
+}
+.intro-root[style*="--tm: 0"] .intro-rise {
+  animation-duration: 0.01ms;
+  animation-delay: 0ms;
+}
+.intro-skip {
+  animation:
+    nb-fade-in 0.6s 0.6s ease-out both,
+    nb-skip-out 0.5s 2.6s ease-in forwards;
+}
+@keyframes nb-skip-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
