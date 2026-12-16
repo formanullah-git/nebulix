@@ -185,6 +185,7 @@ README with their permission.
 
 Reach out through any of these (use the **Sponsor** button at the top of this repository, or the links below):
 
+- ✉️ [Email: formanullahsamin@gmail.com](mailto:formanullahsamin@gmail.com)
 - 💼 [LinkedIn](https://www.linkedin.com/in/forman-ullah-5a1733378/)
 - 🐦 [X (@formansamin)](https://x.com/formansamin)
 - 🌐 [Portfolio](https://formanullah-git.github.io/)
