@@ -177,6 +177,19 @@ If Nebulix is useful or inspiring to you:
 - 🐛 **Report bugs** and suggest ideas
 - 🤝 **Contribute** code, data or translations
 
+## Sponsorship and collaboration
+
+Interested in sponsoring Nebulix, partnering on a project, or using it in a school, museum, company or
+research setting? You are very welcome to get in touch. Sponsors and collaborators can be credited in this
+README with their permission.
+
+Reach out through any of these (use the **Sponsor** button at the top of this repository, or the links below):
+
+- 💼 [LinkedIn](https://www.linkedin.com/in/forman-ullah-5a1733378/)
+- 🐦 [X (@formansamin)](https://x.com/formansamin)
+- 🌐 [Portfolio](https://formanullah-git.github.io/)
+- 💬 [GitHub Discussions](../../discussions)
+
 ## Credits
 
 Built on open-source software and published scientific data (NASA, JPL, ESA/Hipparcos, d3-celestial and more).
